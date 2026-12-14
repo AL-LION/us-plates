@@ -99,7 +99,7 @@ main > p {
 #plate-preview {
   position: fixed;
   z-index: 10;
-  width: 220px;
+  width: 260px;
   padding: 0.75rem;
   background: white;
   border: 1px solid #cbd5df;

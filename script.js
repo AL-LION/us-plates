@@ -14,6 +14,9 @@ async function drawMap() {
       states.map(state => state.properties.name)
     );
 
+    stateNames.add("Ontario");
+    stateNames.add("Nova Scotia");
+
     const counts = new Map();
     const firstSeen = new Map();
 
@@ -127,7 +130,7 @@ async function drawMap() {
     const color = d3.scaleThreshold()
       .domain([2, 3, 4, 7, 10])
       .range([
-        "#E9F7E1",
+        "#e2f2da",
         "#c7e9c0",
         "#74c476",
         "#31a354",
@@ -299,6 +302,145 @@ if (dc && dcPosition) {
       }
     });
 }
+
+const ontario = { properties: { name: "Ontario" } };
+const ontarioCount = counts.get("Ontario") ?? 0;
+
+// Manual position in the SVG; adjust these to move the marker.
+const ontarioX = 650;
+const ontarioY = 55;
+
+const ontarioMarker = svg.append("g")
+  .attr("class", "ontario-marker")
+  .attr("role", "link")
+  .attr("tabindex", 0)
+  .attr(
+    "aria-label",
+    `Ontario, ${ontarioCount} seen. Open plate gallery.`
+  )
+  .style("cursor", "pointer");
+
+ontarioMarker.append("circle")
+  .attr("cx", ontarioX)
+  .attr("cy", ontarioY)
+  .attr("r", 9)
+  .attr("fill", ontarioCount === 0 ? "#E0E0E0" : color(ontarioCount))
+  .attr("stroke", "#fff")
+  .attr("stroke-width", 2);
+
+ontarioMarker.append("text")
+  .attr("x", ontarioX)
+  .attr("y", ontarioY - 16)
+  .attr("text-anchor", "middle")
+  .attr("font-size", 12)
+  .attr("fill", "#333")
+  .text("Ontario, Canada");
+
+function openOntarioGallery() {
+  window.location.href = "state.html?state=Ontario";
+}
+
+ontarioMarker
+  .on("mouseenter", event => showPreview(event, ontario))
+  .on("mousemove", movePreview)
+  .on("mouseleave", () => {
+    preview.hidden = true;
+  })
+  .on("focus", () => {
+    const bounds = ontarioMarker.node().getBoundingClientRect();
+
+    showPreview(
+      {
+        clientX: bounds.left + bounds.width / 2,
+        clientY: bounds.top + bounds.height / 2
+      },
+      ontario
+    );
+  })
+  .on("blur", () => {
+    preview.hidden = true;
+  })
+  .on("click", openOntarioGallery)
+  .on("keydown", event => {
+    if (event.key === "Enter") {
+      openOntarioGallery();
+    }
+  });
+
+const novaScotia = { properties: { name: "Nova Scotia" } };
+const novaScotiaCount = counts.get("Nova Scotia") ?? 0;
+
+// Adjust these numbers to move the marker.
+const novaScotiaX = 1000;
+const novaScotiaY = 100;
+
+const novaScotiaMarker = svg.append("g")
+  .attr("class", "nova-scotia-marker")
+  .attr("role", "link")
+  .attr("tabindex", 0)
+  .attr(
+    "aria-label",
+    `Nova Scotia, Canada, ${novaScotiaCount} seen. Open plate gallery.`
+  )
+  .style("cursor", "pointer");
+
+novaScotiaMarker.append("circle")
+  .attr("cx", novaScotiaX)
+  .attr("cy", novaScotiaY)
+  .attr("r", 9)
+  .attr(
+    "fill",
+    novaScotiaCount === 0 ? "#E0E0E0" : color(novaScotiaCount)
+  )
+  .attr("stroke", "#fff")
+  .attr("stroke-width", 2);
+
+const novaScotiaLabel = novaScotiaMarker.append("text")
+  .attr("x", novaScotiaX)
+  .attr("y", novaScotiaY - 35)
+  .attr("text-anchor", "middle")
+  .attr("font-size", 12)
+  .attr("fill", "#333");
+
+novaScotiaLabel.append("tspan")
+  .attr("x", novaScotiaX)
+  .text("Nova Scotia,");
+
+novaScotiaLabel.append("tspan")
+  .attr("x", novaScotiaX)
+  .attr("dy", 15)
+  .text("Canada");
+
+function openNovaScotiaGallery() {
+  window.location.href = "state.html?state=Nova%20Scotia";
+}
+
+novaScotiaMarker
+  .on("mouseenter", event => showPreview(event, novaScotia))
+  .on("mousemove", movePreview)
+  .on("mouseleave", () => {
+    preview.hidden = true;
+  })
+  .on("focus", () => {
+    const bounds = novaScotiaMarker.node().getBoundingClientRect();
+
+    showPreview(
+      {
+        clientX: bounds.left + bounds.width / 2,
+        clientY: bounds.top + bounds.height / 2
+      },
+      novaScotia
+    );
+  })
+  .on("blur", () => {
+    preview.hidden = true;
+  })
+  .on("click", openNovaScotiaGallery)
+  .on("keydown", event => {
+    if (event.key === "Enter") {
+      openNovaScotiaGallery();
+    }
+  });
 
     status.hidden = true;
   } catch (error) {
